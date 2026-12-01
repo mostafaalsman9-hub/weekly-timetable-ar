@@ -110,7 +110,9 @@ public class MainActivity extends Activity {
         empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
         for (int i = 0; i < items.size(); i++) {
             final int idx = i;
-            String[] parts = items.get(i).split("\|", 2);
+            String it = items.get(i);
+            int bar = it.indexOf(SEP);
+            String[] parts = bar < 0 ? new String[]{it} : new String[]{it.substring(0, bar), it.substring(bar + 1)};
             TextView tv = new TextView(this);
             tv.setTextSize(18);
             tv.setPadding(0, dp(10), 0, dp(10));
